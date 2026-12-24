@@ -14,3 +14,8 @@
 - **Built:** Finished and pushed `tool_3_ai_summarizer` (`summarizer.py`, `sample_report.txt`, `summary_output.json`, `.env.example`, and `README.md`) using the OpenAI Python SDK (`gpt-4o-mini`), `python-dotenv`, Pydantic Structured Outputs (`ReportSummary`), input length capping (`MAX_CHARS = 8000`), empty/missing-file guards, API error handling, and token usage tracking.
 - **What tripped me up:** Understanding `.parsed` vs `.content`, avoiding quote clashes inside f-strings (`f'...'` with `"""`), passing `{text}` instead of `{filename}` into the prompt, and making sure `.env` stayed ignored by Git.
 - **Next:** FastAPI basics (wrapping a tool into a local endpoint) and starting Project 1 (Document Q&A with RAG from scratch).
+
+## 2026-12-24 — Completed FastAPI Basics (Wrapped Tool 1 into POST /convert)
+- **Built:** Created `fastapi_basics/main.py` wrapping Tool 1's pressure unit converter (`pa`, `kpa`, `bar`, `psi`) into a working local FastAPI `POST /convert` endpoint using a Pydantic `ConvertRequest` model and `HTTPException` (`400`) for unsupported units, then tested both valid (`200`) and invalid (`400`) requests live in `/docs`.
+- **What tripped me up:** Connecting the big picture of how FastAPI creates URLs for Python code and packs/unpacks JSON automatically, understanding path parameters (`{book_id}`), and fixing an f-string formatting syntax error (`{round(result:.5f)}` → `{result:.5f}`).
+- **Next:** Start Project 1 (Document Q&A with RAG from scratch) and keep updating `log.md` daily.
