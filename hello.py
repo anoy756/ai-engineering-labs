@@ -1,1 +1,1 @@
-print("Day 1: AI Engineering Journey")
+print("Day 1: AI Engineering Labs")
