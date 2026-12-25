@@ -50,6 +50,7 @@ def ask_rag(collection, question, top_k=3):
     print(f"\nAnswer:\n{answer}")
     print(f"\nRetrieved Sources: {', '.join(sources)}")
     print(f"Tokens Used: {tokens}\n")
+    return answer, sources, tokens
 
 
 if __name__ == "__main__":

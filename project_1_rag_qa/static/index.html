@@ -1,0 +1,2063 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PlantOps Assistant — Operations &amp; Safety Manual Q&amp;A</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+      --sidebar-w: 260px;
+      --content-max: 760px;
+      --ease: cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    /* Dark Theme (Default — ChatGPT / Gemini Soft Dark) */
+    [data-theme="dark"] {
+      --bg-canvas: #0f1117;
+      --bg-sidebar: #17191f;
+      --bg-input: #1e2028;
+      --bg-user-bubble: #262934;
+      --bg-hover: rgba(255, 255, 255, 0.06);
+      --bg-active: rgba(255, 255, 255, 0.09);
+      --bg-chip: rgba(255, 255, 255, 0.04);
+      --bg-chip-hover: rgba(255, 255, 255, 0.08);
+      --bg-code: rgba(255, 255, 255, 0.07);
+      --bg-pre: #161820;
+      --border: rgba(255, 255, 255, 0.08);
+      --border-hover: rgba(255, 255, 255, 0.16);
+      --border-focus: rgba(255, 255, 255, 0.24);
+      --text-primary: #eceef2;
+      --text-secondary: #c3c8d4;
+      --text-muted: #9ca3af;
+      --text-faint: #6b7280;
+      --accent: #7aa2f7;
+      --accent-soft: rgba(122, 162, 247, 0.13);
+      --accent-border: rgba(122, 162, 247, 0.28);
+      --amber: #f59e0b;
+      --amber-soft: rgba(245, 158, 11, 0.12);
+      --amber-border: rgba(245, 158, 11, 0.28);
+      --green: #22c55e;
+      --red: #f43f5e;
+      --send-bg: #eceef2;
+      --send-fg: #0f1117;
+      --send-disabled-bg: rgba(255, 255, 255, 0.1);
+      --send-disabled-fg: rgba(255, 255, 255, 0.3);
+      --input-shadow: 0 8px 32px rgba(0, 0, 0, 0.36);
+      --input-glow: 0 8px 32px rgba(0, 0, 0, 0.44), 0 0 0 1px rgba(255, 255, 255, 0.14);
+      --fade-bottom: linear-gradient(to top, #0f1117 65%, rgba(15, 17, 23, 0));
+      --headline-grad: linear-gradient(120deg, #eceef2 15%, #93c5fd 60%, #c4b5fd 100%);
+      --shimmer-grad: linear-gradient(90deg, #6b7280 0%, #eceef2 50%, #6b7280 100%);
+      --toast-bg: #1e2028;
+    }
+
+    /* Light Theme */
+    [data-theme="light"] {
+      --bg-canvas: #ffffff;
+      --bg-sidebar: #f7f8fa;
+      --bg-input: #f4f5f7;
+      --bg-user-bubble: #eef0f4;
+      --bg-hover: rgba(15, 23, 42, 0.05);
+      --bg-active: rgba(15, 23, 42, 0.08);
+      --bg-chip: #f7f8fa;
+      --bg-chip-hover: #eef0f4;
+      --bg-code: rgba(15, 23, 42, 0.06);
+      --bg-pre: #f4f5f7;
+      --border: rgba(15, 23, 42, 0.09);
+      --border-hover: rgba(15, 23, 42, 0.18);
+      --border-focus: rgba(15, 23, 42, 0.28);
+      --text-primary: #111827;
+      --text-secondary: #374151;
+      --text-muted: #6b7280;
+      --text-faint: #9ca3af;
+      --accent: #2563eb;
+      --accent-soft: rgba(37, 99, 235, 0.09);
+      --accent-border: rgba(37, 99, 235, 0.24);
+      --amber: #b45309;
+      --amber-soft: rgba(245, 158, 11, 0.12);
+      --amber-border: rgba(217, 119, 6, 0.3);
+      --green: #16a34a;
+      --red: #e11d48;
+      --send-bg: #111827;
+      --send-fg: #ffffff;
+      --send-disabled-bg: rgba(15, 23, 42, 0.1);
+      --send-disabled-fg: rgba(15, 23, 42, 0.3);
+      --input-shadow: 0 4px 20px rgba(15, 23, 42, 0.07);
+      --input-glow: 0 6px 24px rgba(15, 23, 42, 0.1), 0 0 0 1px rgba(15, 23, 42, 0.14);
+      --fade-bottom: linear-gradient(to top, #ffffff 65%, rgba(255, 255, 255, 0));
+      --headline-grad: linear-gradient(120deg, #111827 15%, #2563eb 65%, #7c3aed 100%);
+      --shimmer-grad: linear-gradient(90deg, #9ca3af 0%, #111827 50%, #9ca3af 100%);
+      --toast-bg: #ffffff;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html, body {
+      height: 100%;
+      background-color: var(--bg-canvas);
+      color: var(--text-primary);
+      font-family: var(--font-sans);
+      font-size: 15px;
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+      overflow: hidden;
+      transition: background-color 0.2s ease, color 0.2s ease;
+    }
+
+    /* Slim Scrollbars */
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: transparent;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: var(--border-hover);
+      border-radius: 999px;
+    }
+
+    /* App Layout */
+    .app {
+      display: flex;
+      height: 100vh;
+      width: 100vw;
+      overflow: hidden;
+      position: relative;
+    }
+
+    /* Sidebar */
+    .sidebar {
+      width: var(--sidebar-w);
+      min-width: var(--sidebar-w);
+      height: 100%;
+      background: var(--bg-sidebar);
+      border-right: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      transition: margin-left 0.26s var(--ease), transform 0.26s var(--ease), background-color 0.2s ease;
+      z-index: 40;
+      user-select: none;
+    }
+
+    .sidebar.collapsed {
+      margin-left: calc(-1 * var(--sidebar-w));
+    }
+
+    .sidebar-top {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 12px 12px 10px;
+    }
+
+    .icon-btn {
+      width: 34px;
+      height: 34px;
+      border-radius: 9px;
+      border: none;
+      background: transparent;
+      color: var(--text-muted);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: background-color 0.16s ease, color 0.16s ease;
+      flex-shrink: 0;
+    }
+
+    .icon-btn:hover {
+      background: var(--bg-hover);
+      color: var(--text-primary);
+    }
+
+    .new-chat-btn {
+      flex: 1;
+      height: 36px;
+      padding: 0 13px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--bg-chip);
+      color: var(--text-primary);
+      font-family: var(--font-sans);
+      font-size: 13px;
+      font-weight: 500;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      cursor: pointer;
+      transition: background-color 0.16s ease, border-color 0.16s ease, transform 0.12s ease;
+    }
+
+    .new-chat-btn:hover {
+      background: var(--bg-chip-hover);
+      border-color: var(--border-hover);
+    }
+
+    .new-chat-btn:active {
+      transform: scale(0.98);
+    }
+
+    /* Recent Chats */
+    .sidebar-chats {
+      flex: 1;
+      min-height: 0;
+      display: flex;
+      flex-direction: column;
+      padding: 8px 10px 6px;
+    }
+
+    .sidebar-label {
+      font-size: 11px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--text-faint);
+      padding: 6px 8px 8px;
+    }
+
+    .chats-list {
+      flex: 1;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .chats-empty {
+      padding: 12px 10px;
+      font-size: 12.5px;
+      color: var(--text-faint);
+    }
+
+    .chat-item {
+      position: relative;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 10px;
+      border-radius: 9px;
+      color: var(--text-secondary);
+      font-size: 13px;
+      cursor: pointer;
+      transition: background-color 0.14s ease, color 0.14s ease;
+    }
+
+    .chat-item:hover {
+      background: var(--bg-hover);
+      color: var(--text-primary);
+    }
+
+    .chat-item.active {
+      background: var(--bg-active);
+      color: var(--text-primary);
+      font-weight: 500;
+    }
+
+    .chat-item-title {
+      flex: 1;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .chat-delete-btn {
+      opacity: 0;
+      width: 24px;
+      height: 24px;
+      border-radius: 6px;
+      border: none;
+      background: transparent;
+      color: var(--text-muted);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      flex-shrink: 0;
+      transition: opacity 0.14s ease, background-color 0.14s ease, color 0.14s ease;
+    }
+
+    .chat-item:hover .chat-delete-btn,
+    .chat-delete-btn:focus-visible {
+      opacity: 1;
+    }
+
+    .chat-delete-btn:hover {
+      background: rgba(244, 63, 94, 0.14);
+      color: var(--red);
+    }
+
+    /* Indexed Manuals Collapsible Section */
+    .sidebar-manuals {
+      border-top: 1px solid var(--border);
+      padding: 8px 10px;
+    }
+
+    .manuals-toggle {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 7px 8px;
+      border-radius: 8px;
+      border: none;
+      background: transparent;
+      color: var(--text-secondary);
+      font-family: var(--font-sans);
+      font-size: 12.5px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: background-color 0.15s ease, color 0.15s ease;
+    }
+
+    .manuals-toggle:hover {
+      background: var(--bg-hover);
+      color: var(--text-primary);
+    }
+
+    .manuals-toggle-left {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .db-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--amber);
+      flex-shrink: 0;
+      transition: background-color 0.25s ease;
+    }
+
+    .db-dot.online {
+      background: var(--green);
+      box-shadow: 0 0 0 3px rgba(34, 197, 94, 0.18);
+    }
+
+    .db-dot.offline {
+      background: var(--red);
+    }
+
+    .manuals-chevron {
+      color: var(--text-faint);
+      transition: transform 0.22s var(--ease);
+    }
+
+    .sidebar-manuals.open .manuals-chevron {
+      transform: rotate(180deg);
+    }
+
+    .manuals-accordion {
+      display: grid;
+      grid-template-rows: 0fr;
+      transition: grid-template-rows 0.24s var(--ease);
+    }
+
+    .sidebar-manuals.open .manuals-accordion {
+      grid-template-rows: 1fr;
+    }
+
+    .manuals-accordion-inner {
+      overflow: hidden;
+    }
+
+    .manuals-list {
+      max-height: 168px;
+      overflow-y: auto;
+      padding: 4px 2px 2px;
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .manual-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 6px 8px;
+      border-radius: 7px;
+      font-size: 12px;
+      color: var(--text-muted);
+      transition: background-color 0.14s ease, color 0.14s ease;
+    }
+
+    .manual-item:hover {
+      background: var(--bg-hover);
+      color: var(--text-primary);
+    }
+
+    .manual-name {
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      min-width: 0;
+    }
+
+    .ext-tag {
+      font-family: var(--font-mono);
+      font-size: 10px;
+      font-weight: 500;
+      text-transform: uppercase;
+      padding: 1px 5px;
+      border-radius: 4px;
+      background: var(--bg-chip);
+      border: 1px solid var(--border);
+      color: var(--text-muted);
+      flex-shrink: 0;
+    }
+
+    .ext-tag.pdf {
+      color: var(--amber);
+      border-color: var(--amber-border);
+      background: var(--amber-soft);
+    }
+
+    .ext-tag.txt {
+      color: var(--accent);
+      border-color: var(--accent-border);
+      background: var(--accent-soft);
+    }
+
+    .manuals-retry {
+      margin-top: 4px;
+      padding: 4px 8px;
+      font-size: 11.5px;
+      font-family: var(--font-sans);
+      border-radius: 6px;
+      border: 1px solid var(--border);
+      background: var(--bg-chip);
+      color: var(--text-secondary);
+      cursor: pointer;
+    }
+
+    .manuals-retry:hover {
+      background: var(--bg-chip-hover);
+      color: var(--text-primary);
+    }
+
+    /* Sidebar Footer (Theme Toggle) */
+    .sidebar-footer {
+      border-top: 1px solid var(--border);
+      padding: 10px 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .theme-toggle {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 7px 10px;
+      border-radius: 9px;
+      border: none;
+      background: transparent;
+      color: var(--text-muted);
+      font-family: var(--font-sans);
+      font-size: 12.5px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: background-color 0.15s ease, color 0.15s ease;
+    }
+
+    .theme-toggle:hover {
+      background: var(--bg-hover);
+      color: var(--text-primary);
+    }
+
+    .theme-toggle-left {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .theme-pill {
+      font-size: 11px;
+      color: var(--text-faint);
+      padding: 2px 7px;
+      border-radius: 999px;
+      background: var(--bg-chip);
+      border: 1px solid var(--border);
+    }
+
+    /* Mobile Backdrop */
+    .sidebar-backdrop {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.45);
+      backdrop-filter: blur(2px);
+      z-index: 35;
+      opacity: 0;
+      transition: opacity 0.22s ease;
+    }
+
+    /* Main Workspace */
+    .main {
+      flex: 1;
+      min-width: 0;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      position: relative;
+      background: var(--bg-canvas);
+      transition: background-color 0.2s ease;
+    }
+
+    /* Minimal Top Header */
+    .topbar {
+      height: 54px;
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 16px;
+      z-index: 10;
+    }
+
+    .topbar-left {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .open-sidebar-btn {
+      display: none;
+    }
+
+    .sidebar-is-collapsed .open-sidebar-btn {
+      display: inline-flex;
+    }
+
+    .topbar-brand {
+      font-size: 14.5px;
+      font-weight: 600;
+      letter-spacing: -0.015em;
+      color: var(--text-primary);
+      padding: 4px 8px;
+      border-radius: 8px;
+    }
+
+    .topbar-right {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .status-pill-mini {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 12px;
+      color: var(--text-muted);
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: var(--bg-chip);
+      border: 1px solid var(--border);
+    }
+
+    /* Scrollable Chat Area */
+    .chat-scroll {
+      flex: 1;
+      overflow-y: auto;
+      padding: 12px 20px 150px;
+      scroll-behavior: smooth;
+    }
+
+    /* Welcome State (Gemini-style) */
+    .welcome {
+      max-width: var(--content-max);
+      margin: clamp(48px, 12vh, 110px) auto 0;
+      text-align: center;
+      transition: opacity 0.22s ease, transform 0.22s var(--ease);
+    }
+
+    .welcome.hiding {
+      opacity: 0;
+      transform: translateY(-8px);
+      pointer-events: none;
+    }
+
+    .welcome-title {
+      font-size: clamp(28px, 4.2vw, 38px);
+      font-weight: 600;
+      letter-spacing: -0.03em;
+      line-height: 1.18;
+      background: var(--headline-grad);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      margin-bottom: 10px;
+    }
+
+    .welcome-subtitle {
+      font-size: 15px;
+      color: var(--text-muted);
+      margin-bottom: 32px;
+    }
+
+    .suggestions {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 10px;
+      max-width: 680px;
+      margin: 0 auto;
+    }
+
+    .suggestion-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 16px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--bg-chip);
+      color: var(--text-secondary);
+      font-family: var(--font-sans);
+      font-size: 13.5px;
+      font-weight: 450;
+      cursor: pointer;
+      transition: background-color 0.16s ease, border-color 0.16s ease, color 0.16s ease, transform 0.16s var(--ease);
+    }
+
+    .suggestion-pill:hover {
+      background: var(--bg-chip-hover);
+      border-color: var(--border-hover);
+      color: var(--text-primary);
+      transform: translateY(-1px);
+    }
+
+    .suggestion-pill svg {
+      color: var(--text-muted);
+      flex-shrink: 0;
+    }
+
+    .suggestion-pill.guardrail svg {
+      color: var(--amber);
+    }
+
+    /* Conversation Thread */
+    .thread {
+      max-width: var(--content-max);
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 28px;
+    }
+
+    .msg {
+      animation: msgFadeIn 0.26s var(--ease) forwards;
+    }
+
+    @keyframes msgFadeIn {
+      from {
+        opacity: 0;
+        transform: translateY(8px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    /* User Message — Soft Right-Aligned Pill */
+    .msg-user {
+      display: flex;
+      justify-content: flex-end;
+    }
+
+    .user-bubble {
+      max-width: 82%;
+      padding: 11px 17px;
+      border-radius: 22px;
+      background: var(--bg-user-bubble);
+      color: var(--text-primary);
+      font-size: 15px;
+      line-height: 1.55;
+      word-wrap: break-word;
+      white-space: pre-wrap;
+    }
+
+    /* AI Message — Borderless Clean Prose */
+    .msg-ai {
+      display: flex;
+      align-items: flex-start;
+      gap: 14px;
+    }
+
+    .ai-icon {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      margin-top: 1px;
+      color: var(--accent);
+      background: var(--accent-soft);
+      border: 1px solid var(--accent-border);
+      transition: transform 0.25s var(--ease), box-shadow 0.25s ease;
+    }
+
+    .ai-icon.thinking {
+      box-shadow: 0 0 12px var(--accent-soft);
+    }
+
+    .ai-body {
+      flex: 1;
+      min-width: 0;
+    }
+
+    /* Guardrail Pill */
+    .guardrail-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 11px;
+      margin-bottom: 10px;
+      border-radius: 999px;
+      background: var(--amber-soft);
+      border: 1px solid var(--amber-border);
+      color: var(--amber);
+      font-size: 12px;
+      font-weight: 500;
+    }
+
+    /* Prose Markdown Styling */
+    .ai-prose {
+      color: var(--text-primary);
+      font-size: 15px;
+      line-height: 1.7;
+      word-wrap: break-word;
+    }
+
+    .ai-prose p {
+      margin-bottom: 12px;
+    }
+    .ai-prose p:last-child {
+      margin-bottom: 0;
+    }
+
+    .ai-prose h3, .ai-prose h4 {
+      font-size: 15.5px;
+      font-weight: 600;
+      color: var(--text-primary);
+      margin: 16px 0 6px;
+    }
+
+    .ai-prose ul, .ai-prose ol {
+      margin: 8px 0 12px 22px;
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+
+    .ai-prose li {
+      padding-left: 2px;
+    }
+
+    .ai-prose strong {
+      font-weight: 600;
+      color: var(--text-primary);
+    }
+
+    .ai-prose code {
+      font-family: var(--font-mono);
+      font-size: 13px;
+      padding: 2px 6px;
+      border-radius: 5px;
+      background: var(--bg-code);
+      color: var(--text-primary);
+    }
+
+    .ai-prose pre {
+      margin: 10px 0 12px;
+      padding: 12px 14px;
+      border-radius: 10px;
+      background: var(--bg-pre);
+      border: 1px solid var(--border);
+      overflow-x: auto;
+    }
+
+    .ai-prose pre code {
+      padding: 0;
+      background: transparent;
+      font-size: 12.5px;
+      line-height: 1.55;
+    }
+
+    /* Inline Citation Pills */
+    .citation-pill {
+      display: inline-flex;
+      align-items: center;
+      padding: 1px 8px;
+      margin: 0 2px;
+      border-radius: 999px;
+      border: 1px solid var(--accent-border);
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      font-weight: 500;
+      line-height: 1.5;
+      cursor: pointer;
+      vertical-align: baseline;
+      transition: background-color 0.15s ease, transform 0.15s ease;
+    }
+
+    .citation-pill:hover {
+      background: rgba(122, 162, 247, 0.22);
+      transform: translateY(-0.5px);
+    }
+
+    /* Thinking Shimmer */
+    .thinking-line {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding-top: 3px;
+      font-size: 14px;
+      font-weight: 500;
+      background: var(--shimmer-grad);
+      background-size: 200% 100%;
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      animation: textShimmer 1.8s linear infinite;
+    }
+
+    .ai-icon.thinking svg {
+      animation: orbitSpin 1.15s linear infinite;
+    }
+
+    .ai-icon.thinking .orbit-dot {
+      animation: dotPulse 1.15s ease-in-out infinite;
+    }
+
+    .ai-icon.thinking .orbit-dot:nth-child(2) {
+      animation-delay: -0.38s;
+    }
+
+    .ai-icon.thinking .orbit-dot:nth-child(3) {
+      animation-delay: -0.76s;
+    }
+
+    @keyframes textShimmer {
+      0% { background-position: 100% 0; }
+      100% { background-position: -100% 0; }
+    }
+
+    @keyframes orbitSpin {
+      0% { transform: rotate(0deg); }
+      100% { transform: rotate(360deg); }
+    }
+
+    @keyframes dotPulse {
+      0%, 100% { opacity: 0.45; }
+      50% { opacity: 1; }
+    }
+
+    /* Under-Message Action Bar */
+    .action-bar {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 12px;
+    }
+
+    .action-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      height: 28px;
+      padding: 0 9px;
+      border-radius: 7px;
+      border: none;
+      background: transparent;
+      color: var(--text-muted);
+      font-family: var(--font-sans);
+      font-size: 12px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: background-color 0.15s ease, color 0.15s ease;
+    }
+
+    .action-btn:hover {
+      background: var(--bg-hover);
+      color: var(--text-primary);
+    }
+
+    .action-btn.copied {
+      color: var(--green);
+    }
+
+    .sources-pill-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      height: 28px;
+      padding: 0 10px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--bg-chip);
+      color: var(--text-secondary);
+      font-family: var(--font-sans);
+      font-size: 12px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+    }
+
+    .sources-pill-btn:hover {
+      background: var(--bg-chip-hover);
+      border-color: var(--border-hover);
+      color: var(--text-primary);
+    }
+
+    .sources-pill-btn .chevron {
+      transition: transform 0.2s var(--ease);
+    }
+
+    .sources-wrap.open .sources-pill-btn .chevron {
+      transform: rotate(180deg);
+    }
+
+    .tokens-meta {
+      margin-left: auto;
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      color: var(--text-faint);
+    }
+
+    /* Collapsible Sources List */
+    .sources-collapse {
+      display: grid;
+      grid-template-rows: 0fr;
+      transition: grid-template-rows 0.24s var(--ease);
+    }
+
+    .sources-wrap.open .sources-collapse {
+      grid-template-rows: 1fr;
+    }
+
+    .sources-collapse-inner {
+      overflow: hidden;
+    }
+
+    .sources-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      padding-top: 10px;
+    }
+
+    .source-chunk {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 10px;
+      border-radius: 8px;
+      background: var(--bg-chip);
+      border: 1px solid var(--border);
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      color: var(--text-secondary);
+    }
+
+    .sources-none {
+      padding-top: 8px;
+      font-size: 12px;
+      color: var(--text-faint);
+    }
+
+    /* Floating Pill Input Dock */
+    .input-dock {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      padding: 16px 20px 20px;
+      background: var(--fade-bottom);
+      pointer-events: none;
+    }
+
+    .input-pill {
+      max-width: var(--content-max);
+      margin: 0 auto;
+      pointer-events: auto;
+      display: flex;
+      align-items: flex-end;
+      gap: 10px;
+      padding: 10px 10px 10px 18px;
+      border-radius: 26px;
+      background: var(--bg-input);
+      border: 1px solid var(--border);
+      box-shadow: var(--input-shadow);
+      transition: border-color 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease;
+    }
+
+    .input-pill:focus-within {
+      border-color: var(--border-focus);
+      box-shadow: var(--input-glow);
+    }
+
+    .prompt-textarea {
+      flex: 1;
+      border: none;
+      outline: none;
+      background: transparent;
+      color: var(--text-primary);
+      font-family: var(--font-sans);
+      font-size: 15px;
+      line-height: 1.5;
+      resize: none;
+      min-height: 24px;
+      max-height: 160px;
+      padding: 6px 0;
+    }
+
+    .prompt-textarea::placeholder {
+      color: var(--text-muted);
+    }
+
+    .prompt-textarea:disabled {
+      opacity: 0.65;
+      cursor: not-allowed;
+    }
+
+    .send-circle {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      border: none;
+      background: var(--send-bg);
+      color: var(--send-fg);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      flex-shrink: 0;
+      transition: transform 0.14s ease, opacity 0.16s ease, background-color 0.16s ease;
+    }
+
+    .send-circle:hover:not(:disabled) {
+      transform: scale(1.05);
+    }
+
+    .send-circle:active:not(:disabled) {
+      transform: scale(0.95);
+    }
+
+    .send-circle:disabled {
+      background: var(--send-disabled-bg);
+      color: var(--send-disabled-fg);
+      cursor: not-allowed;
+    }
+
+    .send-spinner {
+      width: 16px;
+      height: 16px;
+      border-radius: 50%;
+      border: 2px solid currentColor;
+      border-top-color: transparent;
+      animation: spin 0.75s linear infinite;
+    }
+
+    @keyframes spin {
+      to { transform: rotate(360deg); }
+    }
+
+    .input-footnote {
+      max-width: var(--content-max);
+      margin: 8px auto 0;
+      text-align: center;
+      font-size: 11.5px;
+      color: var(--text-faint);
+      pointer-events: none;
+    }
+
+    /* Toast */
+    .toast-stack {
+      position: fixed;
+      top: 16px;
+      right: 16px;
+      z-index: 100;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      max-width: 340px;
+      pointer-events: none;
+    }
+
+    .toast {
+      pointer-events: auto;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 11px 14px;
+      border-radius: 12px;
+      background: var(--toast-bg);
+      border: 1px solid rgba(244, 63, 94, 0.35);
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.28);
+      color: var(--text-primary);
+      font-size: 13px;
+      animation: toastIn 0.22s var(--ease) forwards;
+    }
+
+    .toast.out {
+      animation: toastOut 0.18s ease forwards;
+    }
+
+    .toast-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--red);
+      flex-shrink: 0;
+    }
+
+    @keyframes toastIn {
+      from { opacity: 0; transform: translateY(-8px) scale(0.98); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    @keyframes toastOut {
+      from { opacity: 1; transform: translateY(0) scale(1); }
+      to { opacity: 0; transform: translateY(-8px) scale(0.98); }
+    }
+
+    /* Mobile Responsive */
+    @media (max-width: 860px) {
+      .sidebar {
+        position: fixed;
+        top: 0;
+        bottom: 0;
+        left: 0;
+        margin-left: 0 !important;
+        transform: translateX(-100%);
+        box-shadow: 16px 0 40px rgba(0, 0, 0, 0.35);
+      }
+
+      .sidebar.mobile-open {
+        transform: translateX(0);
+      }
+
+      .sidebar-backdrop.visible {
+        display: block;
+        opacity: 1;
+      }
+
+      .open-sidebar-btn {
+        display: inline-flex !important;
+      }
+
+      .chat-scroll {
+        padding: 10px 14px 145px;
+      }
+
+      .input-dock {
+        padding: 12px 14px 16px;
+      }
+
+      .user-bubble {
+        max-width: 90%;
+      }
+
+      .status-pill-mini {
+        display: none;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div id="toastStack" class="toast-stack" aria-live="assertive"></div>
+  <div id="sidebarBackdrop" class="sidebar-backdrop"></div>
+
+  <div id="app" class="app">
+    <!-- Left Sidebar -->
+    <aside id="sidebar" class="sidebar" aria-label="Chat history and manuals">
+      <div class="sidebar-top">
+        <button id="collapseSidebarBtn" class="icon-btn" type="button" title="Toggle sidebar" aria-label="Toggle sidebar">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="3" y="3" width="18" height="18" rx="3" />
+            <line x1="9" y1="3" x2="9" y2="21" />
+          </svg>
+        </button>
+        <button id="newChatBtn" class="new-chat-btn" type="button">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+            <line x1="12" y1="5" x2="12" y2="19" />
+            <line x1="5" y1="12" x2="19" y2="12" />
+          </svg>
+          <span>New Chat</span>
+        </button>
+      </div>
+
+      <!-- Recent Chats -->
+      <div class="sidebar-chats">
+        <div class="sidebar-label">Recent Chats</div>
+        <div id="chatsList" class="chats-list"></div>
+      </div>
+
+      <!-- Indexed Manuals (Collapsible) -->
+      <div id="manualsSection" class="sidebar-manuals open">
+        <button id="manualsToggleBtn" class="manuals-toggle" type="button" aria-expanded="true">
+          <span class="manuals-toggle-left">
+            <span id="dbDot" class="db-dot" title="Vector DB status"></span>
+            <span id="manualsHeaderText">Indexed Manuals</span>
+          </span>
+          <svg class="manuals-chevron" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="6 9 12 15 18 9" />
+          </svg>
+        </button>
+        <div class="manuals-accordion">
+          <div class="manuals-accordion-inner">
+            <div id="manualsList" class="manuals-list"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Sidebar Footer: Theme Toggle -->
+      <div class="sidebar-footer">
+        <button id="themeToggleBtn" class="theme-toggle" type="button" aria-label="Toggle color theme">
+          <span class="theme-toggle-left">
+            <svg id="themeIcon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"></svg>
+            <span>Appearance</span>
+          </span>
+          <span id="themeLabel" class="theme-pill">Dark</span>
+        </button>
+      </div>
+    </aside>
+
+    <!-- Main Workspace -->
+    <main class="main">
+      <header class="topbar">
+        <div class="topbar-left">
+          <button id="openSidebarBtn" class="icon-btn open-sidebar-btn" type="button" title="Open sidebar" aria-label="Open sidebar">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="3" y="3" width="18" height="18" rx="3" />
+              <line x1="9" y1="3" x2="9" y2="21" />
+            </svg>
+          </button>
+          <span class="topbar-brand">PlantOps Assistant</span>
+        </div>
+        <div class="topbar-right">
+          <div id="miniStatus" class="status-pill-mini">
+            <span id="miniDbDot" class="db-dot"></span>
+            <span id="miniStatusText">Connecting...</span>
+          </div>
+        </div>
+      </header>
+
+      <div id="chatScroll" class="chat-scroll">
+        <!-- Empty / Welcome State -->
+        <section id="welcomeView" class="welcome">
+          <h1 class="welcome-title">PlantOps Assistant</h1>
+          <p class="welcome-subtitle">Ask grounded questions across indexed plant operations and safety manuals.</p>
+
+          <div class="suggestions">
+            <button type="button" class="suggestion-pill" data-q="At what pressure does the boiler safety relief valve open?">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="12" r="10" /><polyline points="12 6 12 12 16 14" />
+              </svg>
+              <span>Boiler relief valve pressure</span>
+            </button>
+
+            <button type="button" class="suggestion-pill" data-q="What gloves do I need for 98% sulfuric acid?">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
+              </svg>
+              <span>98% sulfuric acid PPE</span>
+            </button>
+
+            <button type="button" class="suggestion-pill" data-q="What causes tray flooding in T-401 and how do I fix it?">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z" />
+              </svg>
+              <span>T-401 tray flooding</span>
+            </button>
+
+            <button type="button" class="suggestion-pill guardrail" data-q="What is the boiling point of ethanol?">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z" />
+                <line x1="12" y1="9" x2="12" y2="13" /><line x1="12" y1="17" x2="12.01" y2="17" />
+              </svg>
+              <span>Ethanol boiling point (guardrail test)</span>
+            </button>
+          </div>
+        </section>
+
+        <!-- Conversation Thread -->
+        <div id="thread" class="thread"></div>
+      </div>
+
+      <!-- Floating Pill Input Bar -->
+      <div class="input-dock">
+        <form id="promptForm" class="input-pill" autocomplete="off">
+          <textarea
+            id="promptInput"
+            class="prompt-textarea"
+            rows="1"
+            placeholder="Ask PlantOps Assistant..."
+            aria-label="Ask a question"
+          ></textarea>
+          <button id="sendBtn" class="send-circle" type="submit" aria-label="Send message" disabled>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+              <line x1="12" y1="19" x2="12" y2="5" />
+              <polyline points="5 12 12 5 19 12" />
+            </svg>
+          </button>
+        </form>
+        <div class="input-footnote">Answers are strictly grounded in indexed plant manuals.</div>
+      </div>
+    </main>
+  </div>
+
+  <script>
+    (() => {
+      const API_BASE = window.location.protocol === 'file:' ? 'http://127.0.0.1:8000' : '';
+      const STORAGE_CHATS_KEY = 'plantops_rag_chats_v1';
+      const STORAGE_THEME_KEY = 'plantops_rag_theme_v1';
+      const REFUSAL_PHRASE = "i don't know based on the provided documents";
+
+      // DOM refs
+      const appEl = document.getElementById('app');
+      const sidebar = document.getElementById('sidebar');
+      const sidebarBackdrop = document.getElementById('sidebarBackdrop');
+      const collapseSidebarBtn = document.getElementById('collapseSidebarBtn');
+      const openSidebarBtn = document.getElementById('openSidebarBtn');
+      const newChatBtn = document.getElementById('newChatBtn');
+      const chatsListEl = document.getElementById('chatsList');
+      const manualsSection = document.getElementById('manualsSection');
+      const manualsToggleBtn = document.getElementById('manualsToggleBtn');
+      const manualsHeaderText = document.getElementById('manualsHeaderText');
+      const manualsListEl = document.getElementById('manualsList');
+      const dbDot = document.getElementById('dbDot');
+      const miniDbDot = document.getElementById('miniDbDot');
+      const miniStatusText = document.getElementById('miniStatusText');
+      const themeToggleBtn = document.getElementById('themeToggleBtn');
+      const themeIcon = document.getElementById('themeIcon');
+      const themeLabel = document.getElementById('themeLabel');
+      const chatScroll = document.getElementById('chatScroll');
+      const welcomeView = document.getElementById('welcomeView');
+      const threadEl = document.getElementById('thread');
+      const promptForm = document.getElementById('promptForm');
+      const promptInput = document.getElementById('promptInput');
+      const sendBtn = document.getElementById('sendBtn');
+      const toastStack = document.getElementById('toastStack');
+
+      // State
+      let chats = loadChats();
+      let activeChatId = null;
+      let isLoading = false;
+      let activeController = null;
+
+      const SEND_ICON_SVG = `
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+          <line x1="12" y1="19" x2="12" y2="5" />
+          <polyline points="5 12 12 5 19 12" />
+        </svg>
+      `;
+
+      const ORBIT_DOTS_SVG = `
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
+          <circle class="orbit-dot" cx="12" cy="6.2" r="2.2" />
+          <circle class="orbit-dot" cx="17" cy="14.9" r="2.2" />
+          <circle class="orbit-dot" cx="7" cy="14.9" r="2.2" />
+        </svg>
+      `;
+
+      // Helpers
+      function uid() {
+        return Date.now().toString(36) + Math.random().toString(36).slice(2, 7);
+      }
+
+      function escapeHtml(str) {
+        return String(str)
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;')
+          .replace(/'/g, '&#39;');
+      }
+
+      function loadChats() {
+        try {
+          const raw = localStorage.getItem(STORAGE_CHATS_KEY);
+          const parsed = raw ? JSON.parse(raw) : [];
+          return Array.isArray(parsed) ? parsed : [];
+        } catch {
+          return [];
+        }
+      }
+
+      function saveChats() {
+        try {
+          localStorage.setItem(STORAGE_CHATS_KEY, JSON.stringify(chats));
+        } catch (_) {}
+      }
+
+      function getActiveChat() {
+        return chats.find(c => c.id === activeChatId) || null;
+      }
+
+      function isMobile() {
+        return window.innerWidth <= 860;
+      }
+
+      // Theme Management
+      function applyTheme(theme) {
+        document.documentElement.setAttribute('data-theme', theme);
+        themeLabel.textContent = theme === 'dark' ? 'Dark' : 'Light';
+        themeIcon.innerHTML = theme === 'dark'
+          ? '<path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" />'
+          : '<circle cx="12" cy="12" r="5" /><line x1="12" y1="1" x2="12" y2="3" /><line x1="12" y1="21" x2="12" y2="23" /><line x1="4.22" y1="4.22" x2="5.64" y2="5.64" /><line x1="18.36" y1="18.36" x2="19.78" y2="19.78" /><line x1="1" y1="12" x2="3" y2="12" /><line x1="21" y1="12" x2="23" y2="12" /><line x1="4.22" y1="19.78" x2="5.64" y2="18.36" /><line x1="18.36" y1="5.64" x2="19.78" y2="4.22" />';
+        try {
+          localStorage.setItem(STORAGE_THEME_KEY, theme);
+        } catch (_) {}
+      }
+
+      const savedTheme = (() => {
+        try { return localStorage.getItem(STORAGE_THEME_KEY); } catch { return null; }
+      })();
+      applyTheme(savedTheme === 'light' ? 'light' : 'dark');
+
+      themeToggleBtn.addEventListener('click', () => {
+        const current = document.documentElement.getAttribute('data-theme');
+        applyTheme(current === 'dark' ? 'light' : 'dark');
+      });
+
+      // Sidebar Open / Close
+      function toggleSidebar() {
+        if (isMobile()) {
+          const open = sidebar.classList.toggle('mobile-open');
+          sidebarBackdrop.classList.toggle('visible', open);
+        } else {
+          const collapsed = sidebar.classList.toggle('collapsed');
+          appEl.classList.toggle('sidebar-is-collapsed', collapsed);
+        }
+      }
+
+      function closeMobileSidebar() {
+        sidebar.classList.remove('mobile-open');
+        sidebarBackdrop.classList.remove('visible');
+      }
+
+      collapseSidebarBtn.addEventListener('click', toggleSidebar);
+      openSidebarBtn.addEventListener('click', toggleSidebar);
+      sidebarBackdrop.addEventListener('click', closeMobileSidebar);
+
+      // Indexed Manuals Accordion
+      manualsToggleBtn.addEventListener('click', () => {
+        const isOpen = manualsSection.classList.toggle('open');
+        manualsToggleBtn.setAttribute('aria-expanded', String(isOpen));
+      });
+
+      // Toast
+      function showToast(message) {
+        const toast = document.createElement('div');
+        toast.className = 'toast';
+        toast.innerHTML = `<span class="toast-dot"></span><span>${escapeHtml(message)}</span>`;
+        toastStack.appendChild(toast);
+        setTimeout(() => {
+          toast.classList.add('out');
+          setTimeout(() => toast.remove(), 190);
+        }, 4200);
+      }
+
+      // Load Documents from GET /docs-list
+      async function loadDocuments() {
+        dbDot.className = 'db-dot';
+        miniDbDot.className = 'db-dot';
+        miniStatusText.textContent = 'Connecting...';
+
+        try {
+          const res = await fetch(`${API_BASE}/docs-list`, { headers: { Accept: 'application/json' } });
+          if (!res.ok) throw new Error(`HTTP ${res.status}`);
+          const data = await res.json();
+          const docs = Array.isArray(data.documents) ? data.documents : [];
+
+          dbDot.className = 'db-dot online';
+          miniDbDot.className = 'db-dot online';
+          miniStatusText.textContent = `Vector DB Online · ${docs.length} manuals`;
+          manualsHeaderText.textContent = `Indexed Manuals (${docs.length})`;
+
+          if (docs.length === 0) {
+            manualsListEl.innerHTML = `<div class="manual-item">No manuals found</div>`;
+            return;
+          }
+
+          manualsListEl.innerHTML = docs.map(name => {
+            const isPdf = name.toLowerCase().endsWith('.pdf');
+            const ext = isPdf ? 'pdf' : 'txt';
+            return `
+              <div class="manual-item" title="${escapeHtml(name)}">
+                <span class="manual-name">${escapeHtml(name)}</span>
+                <span class="ext-tag ${ext}">${ext}</span>
+              </div>
+            `;
+          }).join('');
+        } catch (err) {
+          dbDot.className = 'db-dot offline';
+          miniDbDot.className = 'db-dot offline';
+          miniStatusText.textContent = 'Vector DB Offline';
+          manualsHeaderText.textContent = 'Indexed Manuals';
+          manualsListEl.innerHTML = `
+            <div class="manual-item" style="flex-direction:column;align-items:flex-start;gap:4px;">
+              <span>Backend unreachable</span>
+              <button type="button" class="manuals-retry" id="retryDocsBtn">Retry</button>
+            </div>
+          `;
+          document.getElementById('retryDocsBtn').addEventListener('click', loadDocuments);
+          showToast('Unable to connect to backend API.');
+        }
+      }
+
+      // Markdown + Citation Renderer
+      function renderInline(text) {
+        // Protect inline code spans first
+        const codeTokens = [];
+        let out = text.replace(/`([^`]+)`/g, (_, code) => {
+          const idx = codeTokens.length;
+          codeTokens.push(`<code>${code}</code>`);
+          return `\u0000CODE${idx}\u0000`;
+        });
+
+        // Bold & italic
+        out = out.replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>');
+        out = out.replace(/(?<!\*)\*([^*]+)\*(?!\*)/g, '<em>$1</em>');
+
+        // Bracketed citations like [boiler_manual.txt, Chunk 0]
+        out = out.replace(
+          /\[([^\[\]]+(?:\.(?:txt|pdf)[^\[\]]*|Chunk\s*\d+[^\[\]]*))\]/gi,
+          (_, cite) => `<button type="button" class="citation-pill" data-open-sources="true" title="View retrieved sources">${cite}</button>`
+        );
+
+        // Restore inline code
+        out = out.replace(/\u0000CODE(\d+)\u0000/g, (_, idx) => codeTokens[Number(idx)]);
+        return out;
+      }
+
+      function renderMarkdown(raw) {
+        const escaped = escapeHtml(raw || '');
+        // Extract fenced code blocks
+        const blocks = [];
+        const withPlaceholders = escaped.replace(/```[\w-]*\n?([\s\S]*?)```/g, (_, code) => {
+          const idx = blocks.length;
+          blocks.push(`<pre><code>${code.replace(/\n$/, '')}</code></pre>`);
+          return `\n\u0000BLOCK${idx}\u0000\n`;
+        });
+
+        const lines = withPlaceholders.split(/\r?\n/);
+        let html = '';
+        let listType = null; // 'ul' | 'ol'
+
+        const closeList = () => {
+          if (listType) {
+            html += `</${listType}>`;
+            listType = null;
+          }
+        };
+
+        for (const rawLine of lines) {
+          const line = rawLine.trim();
+          if (!line) {
+            closeList();
+            continue;
+          }
+
+          const blockMatch = line.match(/^\u0000BLOCK(\d+)\u0000$/);
+          if (blockMatch) {
+            closeList();
+            html += blocks[Number(blockMatch[1])];
+            continue;
+          }
+
+          const headingMatch = line.match(/^#{1,4}\s+(.+)$/);
+          if (headingMatch) {
+            closeList();
+            html += `<h3>${renderInline(headingMatch[1])}</h3>`;
+            continue;
+          }
+
+          const ulMatch = line.match(/^[-*]\s+(.+)$/);
+          if (ulMatch) {
+            if (listType !== 'ul') {
+              closeList();
+              html += '<ul>';
+              listType = 'ul';
+            }
+            html += `<li>${renderInline(ulMatch[1])}</li>`;
+            continue;
+          }
+
+          const olMatch = line.match(/^\d+\.\s+(.+)$/);
+          if (olMatch) {
+            if (listType !== 'ol') {
+              closeList();
+              html += '<ol>';
+              listType = 'ol';
+            }
+            html += `<li>${renderInline(olMatch[1])}</li>`;
+            continue;
+          }
+
+          closeList();
+          html += `<p>${renderInline(line)}</p>`;
+        }
+
+        closeList();
+        return html || `<p>${renderInline(escaped)}</p>`;
+      }
+
+      // Render Recent Chats Sidebar
+      function renderChatsList() {
+        if (chats.length === 0) {
+          chatsListEl.innerHTML = `<div class="chats-empty">No recent chats yet.</div>`;
+          return;
+        }
+
+        chatsListEl.innerHTML = '';
+        chats.forEach(chat => {
+          const item = document.createElement('div');
+          item.className = `chat-item${chat.id === activeChatId ? ' active' : ''}`;
+          item.innerHTML = `
+            <span class="chat-item-title">${escapeHtml(chat.title)}</span>
+            <button type="button" class="chat-delete-btn" aria-label="Delete chat" title="Delete chat">
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="3 6 5 6 21 6" />
+                <path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6" />
+              </svg>
+            </button>
+          `;
+
+          item.addEventListener('click', (e) => {
+            if (e.target.closest('.chat-delete-btn')) return;
+            switchChat(chat.id);
+          });
+
+          item.querySelector('.chat-delete-btn').addEventListener('click', (e) => {
+            e.stopPropagation();
+            deleteChat(chat.id);
+          });
+
+          chatsListEl.appendChild(item);
+        });
+      }
+
+      function switchChat(chatId) {
+        if (activeController) {
+          activeController.abort();
+          activeController = null;
+          setLoading(false);
+        }
+        activeChatId = chatId;
+        closeMobileSidebar();
+        renderChatsList();
+        renderThread();
+        promptInput.focus();
+      }
+
+      function startNewChat() {
+        if (activeController) {
+          activeController.abort();
+          activeController = null;
+          setLoading(false);
+        }
+        activeChatId = null;
+        closeMobileSidebar();
+        renderChatsList();
+        renderThread();
+        promptInput.focus();
+      }
+
+      function deleteChat(chatId) {
+        chats = chats.filter(c => c.id !== chatId);
+        saveChats();
+        if (activeChatId === chatId) {
+          activeChatId = null;
+          if (activeController) {
+            activeController.abort();
+            activeController = null;
+            setLoading(false);
+          }
+        }
+        renderChatsList();
+        renderThread();
+      }
+
+      // Render Thread
+      function scrollToBottom() {
+        requestAnimationFrame(() => {
+          chatScroll.scrollTop = chatScroll.scrollHeight;
+        });
+      }
+
+      function createUserNode(text) {
+        const div = document.createElement('div');
+        div.className = 'msg msg-user';
+        div.innerHTML = `<div class="user-bubble">${escapeHtml(text)}</div>`;
+        return div;
+      }
+
+      function createThinkingNode() {
+        const div = document.createElement('div');
+        div.className = 'msg msg-ai';
+        div.id = 'thinkingMsg';
+        div.innerHTML = `
+          <div class="ai-icon thinking" aria-hidden="true">${ORBIT_DOTS_SVG}</div>
+          <div class="ai-body">
+            <div class="thinking-line">Searching plant manuals...</div>
+          </div>
+        `;
+        return div;
+      }
+
+      function createAiNode(msg, msgIndex) {
+        const answer = msg.answer || '';
+        const sources = Array.isArray(msg.sources) ? msg.sources : [];
+        const tokens = typeof msg.tokens === 'number' ? msg.tokens : 0;
+        const isRefusal = answer.toLowerCase().includes(REFUSAL_PHRASE);
+
+        const div = document.createElement('div');
+        div.className = 'msg msg-ai';
+
+        const guardrailHtml = isRefusal
+          ? `
+            <div class="guardrail-pill">
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z" />
+                <line x1="12" y1="9" x2="12" y2="13" /><line x1="12" y1="17" x2="12.01" y2="17" />
+              </svg>
+              <span>Out of scope — not in indexed manuals</span>
+            </div>
+          `
+          : '';
+
+        const sourcesHtml = sources.length > 0
+          ? sources.map(s => `<span class="source-chunk">${escapeHtml(s)}</span>`).join('')
+          : `<div class="sources-none">No matching source chunks returned.</div>`;
+
+        div.innerHTML = `
+          <div class="ai-icon" aria-hidden="true">${ORBIT_DOTS_SVG}</div>
+          <div class="ai-body">
+            ${guardrailHtml}
+            <div class="ai-prose">${renderMarkdown(answer)}</div>
+            <div class="sources-wrap">
+              <div class="action-bar">
+                <button type="button" class="action-btn copy-btn" title="Copy response">
+                  <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <rect x="9" y="9" width="13" height="13" rx="2" ry="2" />
+                    <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1" />
+                  </svg>
+                  <span class="copy-label">Copy</span>
+                </button>
+                <button type="button" class="action-btn regen-btn" title="Regenerate response">
+                  <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <polyline points="23 4 23 10 17 10" />
+                    <path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10" />
+                  </svg>
+                  <span>Regenerate</span>
+                </button>
+                <button type="button" class="sources-pill-btn" aria-expanded="false">
+                  <span>Sources (${sources.length})</span>
+                  <svg class="chevron" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                    <polyline points="6 9 12 15 18 9" />
+                  </svg>
+                </button>
+                <span class="tokens-meta">${escapeHtml(tokens.toLocaleString())} tokens</span>
+              </div>
+              <div class="sources-collapse">
+                <div class="sources-collapse-inner">
+                  <div class="sources-list">${sourcesHtml}</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        `;
+
+        // Copy button
+        const copyBtn = div.querySelector('.copy-btn');
+        const copyLabel = div.querySelector('.copy-label');
+        copyBtn.addEventListener('click', async () => {
+          try {
+            await navigator.clipboard.writeText(answer);
+            copyBtn.classList.add('copied');
+            copyLabel.textContent = 'Copied!';
+            setTimeout(() => {
+              copyBtn.classList.remove('copied');
+              copyLabel.textContent = 'Copy';
+            }, 1800);
+          } catch {
+            showToast('Clipboard access denied.');
+          }
+        });
+
+        // Regenerate button
+        div.querySelector('.regen-btn').addEventListener('click', () => {
+          regenerateAt(msgIndex);
+        });
+
+        // Sources toggle
+        const sourcesWrap = div.querySelector('.sources-wrap');
+        const sourcesBtn = div.querySelector('.sources-pill-btn');
+        sourcesBtn.addEventListener('click', () => {
+          const open = sourcesWrap.classList.toggle('open');
+          sourcesBtn.setAttribute('aria-expanded', String(open));
+        });
+
+        // Inline citation pills open sources accordion
+        div.querySelectorAll('[data-open-sources="true"]').forEach(pill => {
+          pill.addEventListener('click', () => {
+            if (!sourcesWrap.classList.contains('open')) {
+              sourcesWrap.classList.add('open');
+              sourcesBtn.setAttribute('aria-expanded', 'true');
+            }
+            sourcesWrap.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+          });
+        });
+
+        return div;
+      }
+
+      function renderThread() {
+        const chat = getActiveChat();
+        threadEl.innerHTML = '';
+
+        if (!chat || chat.messages.length === 0) {
+          welcomeView.classList.remove('hiding');
+          welcomeView.style.display = '';
+          return;
+        }
+
+        welcomeView.style.display = 'none';
+        chat.messages.forEach((m, idx) => {
+          if (m.role === 'user') {
+            threadEl.appendChild(createUserNode(m.text));
+          } else {
+            threadEl.appendChild(createAiNode(m, idx));
+          }
+        });
+        scrollToBottom();
+      }
+
+      // Input & Loading State
+      function autoResize() {
+        promptInput.style.height = 'auto';
+        promptInput.style.height = Math.min(promptInput.scrollHeight, 160) + 'px';
+      }
+
+      function updateSendBtnState() {
+        if (isLoading) {
+          sendBtn.disabled = true;
+          sendBtn.innerHTML = '<span class="send-spinner" aria-hidden="true"></span>';
+        } else {
+          sendBtn.innerHTML = SEND_ICON_SVG;
+          sendBtn.disabled = !promptInput.value.trim();
+        }
+      }
+
+      function setLoading(loading) {
+        isLoading = loading;
+        promptInput.disabled = loading;
+        updateSendBtnState();
+      }
+
+      // API Call to POST /ask
+      async function queryBackend(question, signal) {
+        const res = await fetch(`${API_BASE}/ask`, {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+            'Accept': 'application/json'
+          },
+          body: JSON.stringify({ question }),
+          signal
+        });
+
+        if (!res.ok) {
+          let detail = `HTTP ${res.status}`;
+          try {
+            const errJson = await res.json();
+            if (errJson && errJson.detail) detail = errJson.detail;
+          } catch (_) {}
+          throw new Error(detail);
+        }
+
+        return res.json();
+      }
+
+      // Send a new question
+      async function sendQuestion(rawText) {
+        const question = rawText.trim();
+        if (!question || isLoading) return;
+
+        // Create chat if none active
+        let chat = getActiveChat();
+        if (!chat) {
+          chat = {
+            id: uid(),
+            title: question.length > 42 ? question.slice(0, 42).trim() + '…' : question,
+            updatedAt: Date.now(),
+            messages: []
+          };
+          chats.unshift(chat);
+          activeChatId = chat.id;
+        } else {
+          chat.updatedAt = Date.now();
+          chats = [chat, ...chats.filter(c => c.id !== chat.id)];
+        }
+
+        chat.messages.push({ role: 'user', text: question });
+        saveChats();
+        renderChatsList();
+
+        // Hide welcome smoothly
+        welcomeView.style.display = 'none';
+        threadEl.appendChild(createUserNode(question));
+        promptInput.value = '';
+        autoResize();
+
+        setLoading(true);
+        const thinkingNode = createThinkingNode();
+        threadEl.appendChild(thinkingNode);
+        scrollToBottom();
+
+        const controller = new AbortController();
+        activeController = controller;
+
+        try {
+          const data = await queryBackend(question, controller.signal);
+          if (activeController !== controller) return;
+
+          const aiMsg = {
+            role: 'ai',
+            answer: data.answer ?? '',
+            sources: Array.isArray(data.sources) ? data.sources : [],
+            tokens: typeof data.tokens === 'number' ? data.tokens : 0
+          };
+          chat.messages.push(aiMsg);
+          saveChats();
+
+          thinkingNode.remove();
+          threadEl.appendChild(createAiNode(aiMsg, chat.messages.length - 1));
+          scrollToBottom();
+        } catch (err) {
+          if (err.name === 'AbortError') return;
+          thinkingNode.remove();
+          showToast(err.message || 'Failed to reach backend API.');
+        } finally {
+          if (activeController === controller) {
+            activeController = null;
+            setLoading(false);
+            promptInput.focus();
+          }
+        }
+      }
+
+      // Regenerate an existing AI reply
+      async function regenerateAt(aiIndex) {
+        if (isLoading) return;
+        const chat = getActiveChat();
+        if (!chat) return;
+
+        // Find the preceding user message
+        let userQuestion = null;
+        for (let i = aiIndex - 1; i >= 0; i--) {
+          if (chat.messages[i].role === 'user') {
+            userQuestion = chat.messages[i].text;
+            break;
+          }
+        }
+        if (!userQuestion) return;
+
+        setLoading(true);
+        const aiDomNode = threadEl.children[aiIndex];
+        const thinkingNode = createThinkingNode();
+        if (aiDomNode) {
+          threadEl.replaceChild(thinkingNode, aiDomNode);
+        } else {
+          threadEl.appendChild(thinkingNode);
+        }
+
+        const controller = new AbortController();
+        activeController = controller;
+
+        try {
+          const data = await queryBackend(userQuestion, controller.signal);
+          if (activeController !== controller) return;
+
+          const updatedMsg = {
+            role: 'ai',
+            answer: data.answer ?? '',
+            sources: Array.isArray(data.sources) ? data.sources : [],
+            tokens: typeof data.tokens === 'number' ? data.tokens : 0
+          };
+          chat.messages[aiIndex] = updatedMsg;
+          saveChats();
+
+          const newNode = createAiNode(updatedMsg, aiIndex);
+          thinkingNode.replaceWith(newNode);
+        } catch (err) {
+          if (err.name === 'AbortError') return;
+          renderThread();
+          showToast(err.message || 'Failed to regenerate response.');
+        } finally {
+          if (activeController === controller) {
+            activeController = null;
+            setLoading(false);
+            promptInput.focus();
+          }
+        }
+      }
+
+      // Event Listeners
+      promptInput.addEventListener('input', () => {
+        autoResize();
+        updateSendBtnState();
+      });
+
+      promptInput.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter' && !e.shiftKey) {
+          e.preventDefault();
+          sendQuestion(promptInput.value);
+        }
+      });
+
+      promptForm.addEventListener('submit', (e) => {
+        e.preventDefault();
+        sendQuestion(promptInput.value);
+      });
+
+      newChatBtn.addEventListener('click', startNewChat);
+
+      document.querySelectorAll('.suggestion-pill').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const q = btn.getAttribute('data-q');
+          if (q) sendQuestion(q);
+        });
+      });
+
+      // Init
+      renderChatsList();
+      renderThread();
+      loadDocuments();
+      promptInput.focus();
+    })();
+  </script>
+</body>
+</html>
