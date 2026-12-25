@@ -43,8 +43,8 @@ A full-stack **Retrieval-Augmented Generation (RAG)** web app that answers techn
 ## Quick Start (Featured App)
 
 ```bash
-git clone https://github.com/anoy756/ai-engineer-journey.git
-cd ai-engineer-journey/project_1_rag_qa
+git clone https://github.com/anoy756/ai-engineering-labs.git
+cd ai-engineering-labs/project_1_rag_qa
 pip install -r requirements.txt
 # Add OPENAI_API_KEY=your_key to a local .env file
 uvicorn api:app --reload
