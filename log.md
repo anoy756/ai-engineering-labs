@@ -24,3 +24,8 @@
 - **Built:** Completed `chunker.py`, `vector_store.py`, and `rag_qa.py` in `project_1_rag_qa/` using Python 3.12 (`uv`), ChromaDB, and `gpt-4o-mini` on 3 plant engineering manuals. Verified cited answers (`[boiler_manual.txt, Chunk 0]`), hallucination refusal on out-of-docs questions, and token usage tracking.
 - **What tripped me up:** Python 3.15 incompatibility with ChromaDB/NumPy (fixed by creating a Python 3.12 `.venv` with `uv`), the `tokenizers` 1.0 breaking change (fixed with `"tokenizers<1"`), and running from the wrong folder in the terminal.
 - **Next:** Add PDF support (`pypdf`) and wrap the RAG engine in a Streamlit UI for free deployment.
+
+## Dec 25, 2026 — Project 1 Shipped & Deployed Live
+- **What I did:** Built the FastAPI bridge (`api.py`) for the PlantOps RAG app, created a Gemini/ChatGPT-style UI (`static/index.html`) with inline citations, guardrail badges, local chat history, and a custom SVG favicon, wrote `README.md`, and deployed it live on Render (`https://plantops-rag.onrender.com`).
+- **What tripped me up / learned:** Hit module-not-found errors from running `uvicorn` outside `project_1_rag_qa` and outside the Python 3.12 `.venv`, fixed a `422` JSON syntax error in `/docs`, learned how Render maps `Key`/`Value` environment variables (`OPENAI_API_KEY`, `PYTHON_VERSION`), and figured out how to check/trigger new deploys on Render.
+- **What's next:** Record a 2–3 minute demo video of the live app (grounded citation + out-of-scope guardrail) and publish my first public build post to finish Polish & Proof Week.
