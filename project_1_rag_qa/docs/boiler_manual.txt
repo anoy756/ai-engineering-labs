@@ -1,0 +1,10 @@
+STEAM BOILER B-204 — OPERATIONS & MAINTENANCE MANUAL
+
+1. Pressure & Safety Limits
+Boiler B-204 operates at a normal steam pressure of 6.0 to 7.5 bar. The mechanical safety relief valve is calibrated to pop open automatically at 9.0 bar. Never block, paint over, or manually override the safety relief valve.
+
+2. Water Chemistry Requirements
+Feedwater pH must be maintained strictly between 8.5 and 9.5 to prevent corrosion inside the fire tubes. Dissolved oxygen should remain below 0.02 ppm. Test boiler water conductivity once per shift.
+
+3. Routine Blowdown Procedure
+Perform a bottom blowdown at the start of every morning shift for exactly 30 seconds to remove settled sludge and dissolved solids. Open the quick-opening valve first, then slowly open the slow-opening valve. Close them in reverse order once 30 seconds have elapsed.

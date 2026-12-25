@@ -19,3 +19,8 @@
 - **Built:** Created `fastapi_basics/main.py` wrapping Tool 1's pressure unit converter (`pa`, `kpa`, `bar`, `psi`) into a working local FastAPI `POST /convert` endpoint using a Pydantic `ConvertRequest` model and `HTTPException` (`400`) for unsupported units, then tested both valid (`200`) and invalid (`400`) requests live in `/docs`.
 - **What tripped me up:** Connecting the big picture of how FastAPI creates URLs for Python code and packs/unpacks JSON automatically, understanding path parameters (`{book_id}`), and fixing an f-string formatting syntax error (`{round(result:.5f)}` → `{result:.5f}`).
 - **Next:** Start Project 1 (Document Q&A with RAG from scratch) and keep updating `log.md` daily.
+
+## 2026-12-25 — Built Core RAG Pipeline from Scratch (Project 1)
+- **Built:** Completed `chunker.py`, `vector_store.py`, and `rag_qa.py` in `project_1_rag_qa/` using Python 3.12 (`uv`), ChromaDB, and `gpt-4o-mini` on 3 plant engineering manuals. Verified cited answers (`[boiler_manual.txt, Chunk 0]`), hallucination refusal on out-of-docs questions, and token usage tracking.
+- **What tripped me up:** Python 3.15 incompatibility with ChromaDB/NumPy (fixed by creating a Python 3.12 `.venv` with `uv`), the `tokenizers` 1.0 breaking change (fixed with `"tokenizers<1"`), and running from the wrong folder in the terminal.
+- **Next:** Add PDF support (`pypdf`) and wrap the RAG engine in a Streamlit UI for free deployment.

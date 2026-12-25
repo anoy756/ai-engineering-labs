@@ -1,0 +1,10 @@
+CENTRIFUGAL PUMP P-101 — STANDARD OPERATING PROCEDURE
+
+1. Pre-Startup Checks
+Before starting Pump P-101, verify that the suction valve is 100% open and the discharge valve is cracked open at 20%. Never run the pump dry; confirm the casing is completely primed with liquid. Check bearing oil level in the sight glass—it must sit at the midpoint.
+
+2. Normal Operating Limits
+Normal discharge pressure is 5.5 to 7.0 bar. Maximum allowable working pressure is 8.5 bar. Bearing temperature must stay below 75°C during normal operation. If bearing temperature exceeds 85°C, trigger an immediate emergency shutdown.
+
+3. Troubleshooting & Maintenance
+Cavitation sounds like gravel or marbles rattling inside the pump casing and causes erratic discharge pressure. If cavitation occurs, check for a clogged suction strainer or low suction tank level. Lubricate mechanical seals and inspect bearing oil every 500 operating hours.
