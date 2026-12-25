@@ -1,4 +1,4 @@
-# Engineering Log
+# AI Engineering Log
 
 ## 2026-12-25 — Project 1 Shipped & Deployed Live (PlantOps RAG)
 - **Built:** FastAPI backend (`api.py`) for the PlantOps RAG app, responsive web UI (`static/index.html`) with inline citations, guardrail badges, local chat history, and custom SVG favicon; wrote `README.md` and deployed live on Render (`https://plantops-rag.onrender.com`).
