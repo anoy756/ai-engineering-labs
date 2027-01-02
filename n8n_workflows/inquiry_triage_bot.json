@@ -92,8 +92,8 @@
             "Name": "={{ $('On form submission').item.json.Name }}",
             "Email": "={{ $('On form submission').item.json.Email }}",
             "Message": "={{ $('On form submission').item.json.Message }}",
-            "Category": "={{ JSON.parse($json.output[0].content[0].text).category }}",
-            "Draft Reply": "={{ JSON.parse($json.output[0].content[0].text).draft_reply }}"
+            "Category": "={{ JSON.parse($json.output[0].content[0].text.replace(/```json|```/g, '').trim()).category }}",
+            "Draft Reply": "={{ JSON.parse($json.output[0].content[0].text.replace(/```json|```/g, '').trim()).draft_reply }}"
           },
           "matchingColumns": [],
           "schema": [
@@ -189,12 +189,12 @@
       ]
     }
   },
-  "active": false,
+  "active": true,
   "settings": {
     "executionOrder": "v1",
     "binaryMode": "separate"
   },
-  "versionId": "859388f8-afb3-4d0f-90b5-1f70841e83b5",
+  "versionId": "54f5da7c-a910-4836-b3d5-9eb8016d083f",
   "meta": {
     "templateCredsSetupCompleted": true,
     "instanceId": "fd27479639f0596ef413542d2b7906e08bd6e1d1fc0a745310718f1f155bde8c"

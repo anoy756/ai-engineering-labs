@@ -1,9 +1,10 @@
 # AI Engineering Log
 
-## 2027-01-02 — Module 3 Step 3: n8n Workflows
-- **Built:** An n8n AI Agent workflow with Simple Memory + Calculator tool, plus a 3-node **Inquiry Triage Bot** (n8n Form → OpenAI `gpt-4o-mini` JSON classification (`Urgent` / `General` / `Spam`) + draft reply → Google Sheets tracker using `JSON.parse()` expression mapping).
-- **Backup:** Exported the workflow JSON to `n8n_workflows/inquiry_triage_bot.json` (checked that it holds only credential references, no raw secrets).
-- **Next:** Project 2.
+## 2027-01-02 — Module 3 Step 3: n8n Workflows (Inquiry Triage Bot)
+- **Built:** Connected an n8n AI Agent with Simple Memory + Calculator tool, then built and published a 3-node **Inquiry Triage Bot** (`On form submission` → OpenAI `gpt-4o-mini` classification + draft reply → Google Sheets `Inquiry Tracker`).
+- **Caught & Fixed:** Debugged blank columns on live Production URL runs by adding `.replace(/```json|```/g, '').trim()` before `JSON.parse(...)` to strip stray Markdown code fences from LLM output, then re-published and verified end-to-end auto-logging across `Urgent`, `General`, and `Spam` test cases.
+- **Backup:** Exported the working workflow JSON to `n8n_workflows/inquiry_triage_bot.json`.
+- **Next:** Module 3 — Project 2 (scoping and building a production agent/automation with a 20–50 case eval suite).
 
 ## 2027-01-01 — Module 3 Steps 1 & 2: First Python Agent & 20-Case Eval Suite
 - **Built:** `agent_basics/first_agent.py` (raw OpenAI Think-Act-Observe agent loop with `get_equipment_limit`, `convert_pressure`, strict `enum` tool schemas, and `max_steps=5` safety brake) and `agent_basics/eval_agent.py` (20-case automated exam across `no_tool`, `single_tool`, `multi_tool`, and `edge_case` using code checks + AI-as-a-Judge, saving results to `eval_results.json`).
