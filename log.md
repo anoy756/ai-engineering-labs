@@ -5,7 +5,7 @@
 - **Backup:** Exported the workflow JSON to `n8n_workflows/inquiry_triage_bot.json` (checked that it holds only credential references, no raw secrets).
 - **Next:** Project 2.
 
-## 2027-01-02 — Module 3 Steps 1 & 2: First Python Agent & 20-Case Eval Suite
+## 2027-01-01 — Module 3 Steps 1 & 2: First Python Agent & 20-Case Eval Suite
 - **Built:** `agent_basics/first_agent.py` (raw OpenAI Think-Act-Observe agent loop with `get_equipment_limit`, `convert_pressure`, strict `enum` tool schemas, and `max_steps=5` safety brake) and `agent_basics/eval_agent.py` (20-case automated exam across `no_tool`, `single_tool`, `multi_tool`, and `edge_case` using code checks + AI-as-a-Judge, saving results to `eval_results.json`).
 - **Caught & Fixed:** First eval run scored 14/20 (70%). Error analysis separated real agent bugs (secretly substituting `50 pa` when asked to convert `50 celsius` to `psi`, and not cleanly refusing `meters`) from 4 overly strict/inaccurate AI Judge fails. Fixed both the system prompt and the judge rubric, then re-ran to hit 20/20 (100%).
 - **Next:** Module 3 Step 3 — n8n Workflows.
