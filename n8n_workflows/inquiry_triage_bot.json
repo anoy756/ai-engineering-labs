@@ -1,0 +1,205 @@
+{
+  "name": "Inquiry Triage Bot",
+  "nodes": [
+    {
+      "parameters": {
+        "formTitle": "Customer Inquiry",
+        "formFields": {
+          "values": [
+            {
+              "fieldLabel": "Name"
+            },
+            {
+              "fieldLabel": "Email",
+              "fieldType": "email"
+            },
+            {
+              "fieldLabel": "Message",
+              "fieldType": "textarea"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.formTrigger",
+      "typeVersion": 2.8,
+      "position": [
+        -32,
+        -16
+      ],
+      "id": "121bef86-72d0-4a93-81e4-12b8c535409a",
+      "name": "On form submission",
+      "webhookId": "c805791b-eb12-4a53-9619-0d4ab67ab567"
+    },
+    {
+      "parameters": {
+        "modelId": {
+          "__rl": true,
+          "value": "gpt-4o-mini",
+          "mode": "list",
+          "cachedResultName": "GPT-4O-MINI"
+        },
+        "responses": {
+          "values": [
+            {
+              "role": "system",
+              "content": "You are a customer support triage assistant. Classify the incoming message into exactly one category: \"Urgent\", \"General\", or \"Spam\". Then write a short, polite 2-sentence reply. Return ONLY valid JSON with two keys: \"category\" and \"draft_reply\"."
+            },
+            {
+              "content": "={{ $json.Message }}"
+            }
+          ]
+        },
+        "builtInTools": {},
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.openAi",
+      "typeVersion": 2.3,
+      "position": [
+        192,
+        -16
+      ],
+      "id": "d52fb94f-6e3f-4c3e-b054-a5d9c852fc8f",
+      "name": "Message a model",
+      "credentials": {
+        "openAiApi": {
+          "id": null,
+          "name": "",
+          "__aiGatewayManaged": true
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "append",
+        "documentId": {
+          "__rl": true,
+          "value": "1PruUBJ23o1PynXNpjvu2-0uiaP8LYH0b8RhbwmzHZJA",
+          "mode": "list",
+          "cachedResultName": "Inquiry Tracker",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1PruUBJ23o1PynXNpjvu2-0uiaP8LYH0b8RhbwmzHZJA/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "gid=0",
+          "mode": "list",
+          "cachedResultName": "Sheet1",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1PruUBJ23o1PynXNpjvu2-0uiaP8LYH0b8RhbwmzHZJA/edit#gid=0"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "Name": "={{ $('On form submission').item.json.Name }}",
+            "Email": "={{ $('On form submission').item.json.Email }}",
+            "Message": "={{ $('On form submission').item.json.Message }}",
+            "Category": "={{ JSON.parse($json.output[0].content[0].text).category }}",
+            "Draft Reply": "={{ JSON.parse($json.output[0].content[0].text).draft_reply }}"
+          },
+          "matchingColumns": [],
+          "schema": [
+            {
+              "id": "Name",
+              "displayName": "Name",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Email",
+              "displayName": "Email",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Message",
+              "displayName": "Message",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Category",
+              "displayName": "Category",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Draft Reply",
+              "displayName": "Draft Reply",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        544,
+        -16
+      ],
+      "id": "2063ad95-fd58-4ad8-a82e-26c359d8c57e",
+      "name": "Append row in sheet",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "Foxg1aFO2aeLguTu",
+          "name": "Google Sheets account"
+        }
+      }
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "On form submission": {
+      "main": [
+        [
+          {
+            "node": "Message a model",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Message a model": {
+      "main": [
+        [
+          {
+            "node": "Append row in sheet",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate"
+  },
+  "versionId": "859388f8-afb3-4d0f-90b5-1f70841e83b5",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "fd27479639f0596ef413542d2b7906e08bd6e1d1fc0a745310718f1f155bde8c"
+  },
+  "nodeGroups": [],
+  "id": "AKMwJRxDH7yM4Nos",
+  "tags": []
+}
